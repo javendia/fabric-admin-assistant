@@ -5,6 +5,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-4.0+-blue)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-17.0+-blue)](https://reactjs.org/)
 
+![Logo](/resources/img/logo.png)
+
 J.A.R.V.I.S. is a local, voice-enabled assistant for Microsoft Fabric and Power BI administration. It uses GitHub Copilot SDK to interpret requests and Microsoft's Fabric Core MCP Server to discover and invoke tools.
 
 > **Local development project:** The app has no user sign-in or API authorization. Run it only on a trusted machine and don't expose it to a network. Review every requested change before approving it. See [Security](docs/SECURITY.md).
