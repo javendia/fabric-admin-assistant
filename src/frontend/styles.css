@@ -1,3 +1,9 @@
+@property --bg-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -32,7 +38,7 @@ body {
   background: radial-gradient(
     ellipse at 50% 46%,
     #071a18 0%,
-    #0b0b0d 31%,
+    #060f12 31%,
     #05070b 65%,
     #010204 100%
   );
@@ -54,23 +60,33 @@ body {
 .jarvis-shell::after {
   content: "";
   position: absolute;
-  inset: -30%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: conic-gradient(
-    from 0deg at 50% 50%,
-    transparent 0deg,
-    rgba(66, 214, 193, 0.025) 35deg,
-    transparent 75deg,
-    rgba(120, 230, 199, 0.035) 125deg,
-    transparent 170deg,
-    rgba(66, 214, 193, 0.025) 230deg,
-    transparent 300deg
-  );
-  animation: backgroundTurn 90s linear infinite;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .06 0 0 0 -.018'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E"),
+    conic-gradient(
+      from var(--bg-angle) at 50% 50%,
+      rgba(66, 214, 193, 0.075) 0deg,
+      rgba(66, 214, 193, 0.066) 30deg,
+      rgba(60, 190, 200, 0.045) 60deg,
+      rgba(50, 150, 210, 0.026) 90deg,
+      rgba(50, 140, 220, 0.02) 120deg,
+      rgba(50, 140, 220, 0.03) 150deg,
+      rgba(50, 140, 220, 0.05) 180deg,
+      rgba(50, 140, 220, 0.06) 210deg,
+      rgba(50, 140, 220, 0.05) 240deg,
+      rgba(50, 150, 210, 0.03) 270deg,
+      rgba(60, 190, 200, 0.035) 300deg,
+      rgba(66, 214, 193, 0.06) 330deg,
+      rgba(66, 214, 193, 0.075) 360deg
+    );
+  animation: backgroundTurn 40s linear infinite;
 }
 
 .ambient-glow {
+  z-index: -2;
+  mix-blend-mode: screen;
   position: absolute;
   width: min(100vw, 1100px);
   aspect-ratio: 1;
@@ -131,176 +147,9 @@ body {
   pointer-events: none;
 }
 
-.holo-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(66, 214, 193, 0.24);
-  box-shadow:
-    0 0 22px rgba(66, 214, 193, 0.07),
-    inset 0 0 20px rgba(66, 214, 193, 0.035);
-}
-
-.ring-outer {
-  width: 99%;
-  height: 99%;
-  border-style: dotted;
-  border-color: rgba(66, 214, 193, 0.28);
-  animation: spin 150s linear infinite;
-}
-
-.ring-outer::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(120, 230, 199, 0.12);
-  border-radius: 50%;
-}
-
-.ring-outer::after {
-  content: "";
-  position: absolute;
-  inset: 22px;
-  border: 1px dashed rgba(120, 230, 199, 0.12);
-  border-radius: 50%;
-}
-
-.ring-track {
-  width: 89%;
-  height: 89%;
-  border: 1px solid transparent;
-  border-top-color: rgba(120, 230, 199, 0.72);
-  border-bottom-color: rgba(120, 230, 199, 0.42);
-  animation: spin 34s linear infinite;
-  filter: drop-shadow(0 0 5px rgba(66, 214, 193, 0.4));
-}
-
-.ring-track::before,
-.ring-track::after {
-  content: "";
-  position: absolute;
-  inset: 15px;
-  border-radius: 50%;
-  border: 1px dashed rgba(120, 230, 199, 0.25);
-}
-
-.ring-track::after {
-  inset: 31px;
-  border-style: solid;
-  border-color: rgba(21, 156, 135, 0.18);
-}
-
-.ring-mid {
-  width: 75%;
-  height: 75%;
-  border: 2px solid transparent;
-  border-left-color: rgba(120, 230, 199, 0.58);
-  border-right-color: rgba(120, 230, 199, 0.78);
-  filter: drop-shadow(0 0 8px rgba(66, 214, 193, 0.7));
-  animation: spinReverse 22s linear infinite;
-}
-
-.ring-inner {
-  width: 60%;
-  height: 60%;
-  border: 1px dashed rgba(120, 230, 199, 0.48);
-  animation: spin 27s linear infinite;
-}
-
-.ring-inner::before {
-  content: "";
-  position: absolute;
-  inset: 13px;
-  border-radius: 50%;
-  border: 1px solid rgba(120, 230, 199, 0.24);
-}
-
-.ticks {
-  position: absolute;
-  inset: 3%;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    from 0deg,
-    rgba(120, 230, 199, 0.8) 0deg 0.28deg,
-    transparent 0.28deg 2.2deg
-  );
-  mask: radial-gradient(
-    circle,
-    transparent 71%,
-    #000 71.3%,
-    #000 71.8%,
-    transparent 72.2%
-  );
-  opacity: 0.54;
-  animation: spinReverse 110s linear infinite;
-}
-
-.tick-arc {
-  position: absolute;
-  inset: 7%;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  border-top-color: rgba(120, 230, 199, 0.8);
-  border-right-color: rgba(120, 230, 199, 0.18);
-  transform: rotate(38deg);
-  filter: drop-shadow(0 0 5px rgba(66, 214, 193, 0.6));
-  animation: spinArc 19s linear infinite;
-}
-
-.orbit {
-  position: absolute;
-  width: 82%;
-  height: 34%;
-  left: 9%;
-  top: 33%;
-  border: 1px solid rgba(66, 214, 193, 0.43);
-  border-radius: 50%;
-  transform: rotate(-34deg);
-  filter: drop-shadow(0 0 6px rgba(66, 214, 193, 0.3));
-}
-
-.orbit-two {
-  width: 86%;
-  height: 28%;
-  left: 7%;
-  top: 36%;
-  transform: rotate(43deg);
-  border-color: rgba(120, 230, 199, 0.32);
-}
-
-.orbit-three {
-  width: 66%;
-  height: 22%;
-  left: 17%;
-  top: 39%;
-  transform: rotate(90deg);
-  border-color: rgba(66, 214, 193, 0.28);
-}
-
-.orbit-four {
-  width: 92%;
-  height: 17%;
-  left: 4%;
-  top: 41%;
-  transform: rotate(-8deg);
-  border-color: rgba(120, 230, 199, 0.18);
-}
-
-.orbit::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  top: 50%;
-  left: 7%;
-  border-radius: 50%;
-  background: #dffff5;
-  box-shadow:
-    0 0 8px 3px #78e6c7,
-    0 0 22px 7px rgba(66, 214, 193, 0.65);
-  transform: translateY(-50%);
+.holo-canvas {
+  width: 100%;
+  height: 100%;
 }
 
 .core-button {
@@ -312,191 +161,12 @@ body {
   border-radius: 50%;
   cursor: pointer;
   padding: 0;
-  display: grid;
-  place-items: center;
-  color: inherit;
-  background: radial-gradient(
-    circle,
-    rgba(223, 255, 245, 0.98) 0%,
-    rgba(120, 230, 199, 0.9) 4%,
-    rgba(66, 214, 193, 0.4) 18%,
-    rgba(21, 156, 135, 0.16) 43%,
-    transparent 70%
-  );
-  filter: drop-shadow(0 0 18px rgba(66, 214, 193, 0.85));
-  transition: filter 0.4s ease, transform 0.4s ease;
+  background: transparent;
 }
 
 .core-button:focus-visible {
   outline: 2px solid var(--aqua);
   outline-offset: 14px;
-}
-
-.core-button::before,
-.core-button::after {
-  content: "";
-  position: absolute;
-  inset: 9%;
-  border-radius: 50%;
-  border: 1px solid rgba(120, 230, 199, 0.4);
-  box-shadow:
-    0 0 22px rgba(66, 214, 193, 0.18),
-    inset 0 0 24px rgba(120, 230, 199, 0.16);
-}
-
-.core-button::after {
-  inset: -8%;
-  border-color: rgba(66, 214, 193, 0.22);
-  border-style: dashed;
-  animation: spinReverse 16s linear infinite;
-}
-
-.core-glass {
-  position: absolute;
-  inset: 19%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 43% 37%,
-    #f0fff9 0%,
-    #dffff5 5%,
-    #78e6c7 12%,
-    #42d6c1 24%,
-    rgba(21, 156, 135, 0.62) 43%,
-    rgba(7, 91, 85, 0.2) 62%,
-    transparent 75%
-  );
-  box-shadow:
-    0 0 25px 10px rgba(120, 230, 199, 0.52),
-    0 0 75px 28px rgba(66, 214, 193, 0.32),
-    0 0 145px 48px rgba(21, 156, 135, 0.13),
-    inset 0 0 25px rgba(223, 255, 245, 0.76);
-  animation: corePulse 3.4s ease-in-out infinite;
-}
-
-.core-glass::before {
-  content: "";
-  position: absolute;
-  inset: -24%;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 20deg,
-    transparent 0deg,
-    rgba(223, 255, 245, 0.05) 45deg,
-    rgba(223, 255, 245, 0.5) 52deg,
-    transparent 65deg,
-    transparent 180deg,
-    rgba(120, 230, 199, 0.18) 220deg,
-    transparent 250deg
-  );
-  filter: blur(5px);
-  animation: spinOnly 8s linear infinite;
-}
-
-.core-glass::after {
-  content: "";
-  position: absolute;
-  inset: -38%;
-  border-radius: 50%;
-  border: 1px solid rgba(120, 230, 199, 0.58);
-  box-shadow: 0 0 15px rgba(66, 214, 193, 0.32);
-  animation: coreRipple 3.4s ease-out infinite;
-}
-
-.energy-flare {
-  position: absolute;
-  width: 2px;
-  height: 48%;
-  top: 0;
-  left: 50%;
-  transform-origin: 50% 104%;
-  background: linear-gradient(transparent, rgba(223, 255, 245, 0.95), transparent);
-  filter: drop-shadow(0 0 6px #78e6c7);
-  animation: flare 5.5s ease-in-out infinite;
-}
-
-.energy-flare.flare-two {
-  height: 34%;
-  animation-delay: -2.2s;
-  animation-duration: 4.2s;
-  transform: rotate(90deg);
-}
-
-.particle-field {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.particle {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  background: #b5f6e5;
-  box-shadow: 0 0 8px 2px rgba(66, 214, 193, 0.72);
-  transform: rotate(var(--angle)) translateX(var(--distance));
-  opacity: 0.5;
-  animation: particleFlicker var(--duration) ease-in-out var(--delay) infinite alternate;
-}
-
-.particle:nth-child(7n) {
-  background: #f0fff9;
-  box-shadow: 0 0 12px 3px rgba(120, 230, 199, 0.8);
-}
-
-.state-listening .ring-track {
-  animation-duration: 13s;
-}
-
-.state-listening .core-glass {
-  animation-duration: 1.45s;
-}
-
-.state-listening .core-button {
-  filter: drop-shadow(0 0 34px rgba(120, 230, 199, 1));
-}
-
-.state-listening .particle {
-  animation-duration: 1.7s;
-}
-
-.state-thinking .ring-track {
-  animation-duration: 4.5s;
-}
-
-.state-thinking .ring-mid {
-  animation-duration: 6s;
-}
-
-.state-thinking .ring-outer {
-  animation-duration: 30s;
-}
-
-.state-thinking .ticks {
-  animation-duration: 17s;
-  opacity: 0.9;
-}
-
-.state-thinking .core-glass {
-  animation-duration: 1s;
-}
-
-.state-thinking .orbit {
-  animation: orbitPulse 1s ease-in-out infinite alternate;
-}
-
-.state-speaking .core-glass {
-  animation-duration: 0.78s;
-}
-
-.state-speaking .orbit {
-  animation: orbitPulse 0.9s ease-in-out infinite alternate;
-}
-
-.state-speaking .particle {
-  animation-duration: 0.85s;
 }
 
 .readout {
@@ -643,33 +313,9 @@ body {
   overflow-wrap: anywhere;
 }
 
-@keyframes spin {
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-@keyframes spinReverse {
-  to {
-    transform: translate(-50%, -50%) rotate(-360deg);
-  }
-}
-
 @keyframes backgroundTurn {
   to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spinArc {
-  to {
-    transform: rotate(398deg);
-  }
-}
-
-@keyframes spinOnly {
-  to {
-    transform: rotate(360deg);
+    --bg-angle: 360deg;
   }
 }
 
@@ -696,66 +342,6 @@ body {
   50% {
     opacity: 1;
     transform: scale(1.12);
-  }
-}
-
-@keyframes corePulse {
-  0%,
-  100% {
-    transform: scale(0.92);
-    opacity: 0.88;
-  }
-
-  50% {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-}
-
-@keyframes coreRipple {
-  0% {
-    transform: scale(0.82);
-    opacity: 0.8;
-  }
-
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-@keyframes flare {
-  0%,
-  100% {
-    opacity: 0.12;
-    transform: rotate(0deg) scaleY(0.65);
-  }
-
-  50% {
-    opacity: 0.9;
-    transform: rotate(180deg) scaleY(1);
-  }
-}
-
-@keyframes particleFlicker {
-  from {
-    opacity: 0.12;
-  }
-
-  to {
-    opacity: 0.95;
-  }
-}
-
-@keyframes orbitPulse {
-  from {
-    opacity: 0.25;
-    filter: drop-shadow(0 0 3px rgba(66, 214, 193, 0.2));
-  }
-
-  to {
-    opacity: 1;
-    filter: drop-shadow(0 0 13px rgba(66, 214, 193, 0.8));
   }
 }
 
