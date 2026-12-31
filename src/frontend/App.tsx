@@ -65,7 +65,7 @@ export function App() {
   }, [loadPermissions]);
 
   return (
-    <main className={`jarvis-shell state-${assistantState}`}>
+    <main className="jarvis-shell">
       <div className="ambient-glow" />
       <PermissionPanel
         permissions={permissions}

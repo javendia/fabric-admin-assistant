@@ -6,7 +6,7 @@
 [![React](https://img.shields.io/badge/React-17.0+-blue)](https://reactjs.org/)
 
 <p align="center">
-  <img src="./resources/img/logo.png" alt="J.A.R.V.I.S. logo" width="480">
+  <img src="./resources/img/logo.webp" alt="J.A.R.V.I.S. logo" width="480">
 </p>
 
 J.A.R.V.I.S. is a local, voice-enabled assistant for Microsoft Fabric and Power BI administration. It uses GitHub Copilot SDK to interpret requests and Microsoft's Fabric Core MCP Server to discover and invoke tools.
